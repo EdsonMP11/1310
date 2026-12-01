@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una sorpresa para Ailin ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #ffeaf2;
+  background:
+    radial-gradient(circle at 50% 10%, #643452, transparent 45%),
+    radial-gradient(circle at bottom, #351d40, #120d19 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* ESTRELLAS */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+/* CONTENEDOR */
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffc1da;
+  font-size: 28px;
+  text-shadow: 0 0 15px #ff76bc55;
+}
+
+.subtitle {
+  color: #e5b3ca;
+  line-height: 1.8;
+}
+
+/* CAJA FUERTE */
+.safe {
+  position: relative;
+  background: linear-gradient(145deg, #624158, #261b32);
+  border: 2px solid #d99bbd;
+  border-radius: 28px;
+  padding: 22px 18px;
+  margin-top: 25px;
+  box-shadow: 0 0 25px #ff78bf33, inset 0 0 25px #ffffff08;
+  transition: box-shadow 1s, transform 1s;
+}
+
+.safe.unlocked {
+  box-shadow: 0 0 35px #ff80c9, 0 0 80px #d34aff55;
+}
+
+.vault-art {
+  animation: vaultFloat 5s ease-in-out infinite;
+}
+
+@keyframes vaultFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* CUERPO */
+.vault-body {
+  position: relative;
+  height: 260px;
+  max-width: 340px;
+  margin: 20px auto;
+  border-radius: 25px;
+  background: linear-gradient(135deg,#f4c8e2,#8b6486 25%,#4b3557 55%,#c38eaf);
+  border: 5px solid #e4b6d4;
+  box-shadow: inset 0 0 0 4px #604665, inset 0 0 25px #170f21, 0 10px 30px #0005;
+  perspective: 1000px;
+  overflow: visible;
+}
+
+/* LUZ INTERIOR */
+.vault-inside {
+  position: absolute;
+  inset: 12px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center,#fff5fd 0%,#ffb5e8 15%,#ed65d7 35%,#9c3dc5 60%,#281630 100%);
+  box-shadow: inset 0 0 35px #ff69db, 0 0 30px #ff5edb;
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity 1.5s ease, transform 1.5s ease, box-shadow 1.5s ease;
+}
+
+.safe.opened .vault-inside {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: inset 0 0 50px #ff8bea, 0 0 50px #ff5edb, 0 0 100px #d64aff;
+}
+
+/* PUERTA */
+.vault-door {
+  position: absolute;
+  inset: 8px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#eac3df,#916c99 35%,#4d365d 65%,#d3a3c9);
+  border: 5px solid #f0c8e4;
+  box-shadow: inset 0 0 0 4px #6a4b75, inset 0 0 25px #201127, 0 5px 20px #0007;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 2s cubic-bezier(.2,.75,.25,1), box-shadow 1s;
+  z-index: 3;
+}
+
+.vault-door::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 17px;
+  border: 2px solid #f8d9ed66;
+  background: linear-gradient(120deg,transparent 15%,#ffffff22 35%,transparent 50%,#ffffff15 70%,transparent 85%);
+  pointer-events: none;
+}
+
+.door-circle {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,#e8c7e7,#7d5988 50%,#3a264a);
+  border: 7px double #dcb7df;
+  box-shadow: inset 0 0 20px #1b1024, 0 0 15px #ffffff22;
+}
+
+/* SEGUROS */
+.bolt {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,#fff,#d5b8d8 35%,#63466e);
+  border: 2px solid #684c72;
+  box-shadow: 0 0 8px #ffffff44;
+  transition: translate .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.b1 { top:15px; left:50%; transform:translateX(-50%); }
+.b2 { bottom:15px; left:50%; transform:translateX(-50%); }
+.b3 { left:15px; top:50%; transform:translateY(-50%); }
+.b4 { right:15px; top:50%; transform:translateY(-50%); }
+.b5 { top:35px; left:35px; }
+.b6 { top:35px; right:35px; }
+.b7 { bottom:35px; left:35px; }
+.b8 { bottom:35px; right:35px; }
+
+/* MOVIMIENTO DE SEGUROS */
+.safe.unlocking .b1 { translate: 0 18px; }
+.safe.unlocking .b2 { translate: 0 -18px; }
+.safe.unlocking .b3 { translate: 18px 0; }
+.safe.unlocking .b4 { translate: -18px 0; }
+.safe.unlocking .b5 { translate: 12px 12px; }
+.safe.unlocking .b6 { translate: -12px 12px; }
+.safe.unlocking .b7 { translate: 12px -12px; }
+.safe.unlocking .b8 { translate: -12px -12px; }
+
+/* MANIJA */
+.handle {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  border: 9px solid #e4c5e8;
+  border-radius: 50%;
+  background: radial-gradient(circle,#4d2f5e,#24142e);
+  box-shadow: inset 0 0 15px #0008,0 0 15px #e5b9ed66;
+  transition: transform 1s;
+}
+
+.handle::before {
+  content: "";
+  position: absolute;
+  width: 48px;
+  height: 10px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 10px;
+  background: linear-gradient(90deg,#f7d5ed,#9166a4);
+  box-shadow: 0 0 10px #ffffff66;
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: #ffe5f9;
+  border-radius: 50%;
+}
+
+.door-heart {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  filter: drop-shadow(0 0 8px #ff8be6);
+  animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+  0%,100% { transform:translateX(-50%) scale(1); }
+  50% { transform:translateX(-50%) scale(1.2); }
+}
+
+/* BISAGRAS */
+.hinge {
+  position: absolute;
+  width: 20px;
+  height: 55px;
+  left: -10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#503454,#e3bfe1,#75517e);
+  border: 2px solid #d7a9d6;
+  z-index: 5;
+  box-shadow: 0 0 10px #0006;
+}
+
+.hinge-top { top:30px; }
+.hinge-bottom { bottom:30px; }
+
+/* PUERTA ABIERTA */
+.safe.opened .vault-door {
+  transform: rotateY(-115deg);
+  box-shadow: 0 0 35px #ff8ce4,0 0 60px #ff60cf66;
+}
+
+.safe.opened .handle {
+  transform: translate(-50%,-50%) rotate(720deg);
+}
+
+/* TECLADO */
+.display {
+  background: #1a111c;
+  color: #ffb5d4;
+  border: 2px solid #d58eae;
+  border-radius: 12px;
+  height: 55px;
+  font-size: 28px;
+  letter-spacing: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px 0;
+  box-shadow: inset 0 0 12px #0008;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  max-width: 290px;
+  margin: 20px auto;
+}
+
+.key {
+  border: 1px solid #d18bb3;
+  background: linear-gradient(145deg,#985e83,#68415f);
+  color: white;
+  border-radius: 15px;
+  padding: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px #0004;
+  transition: .2s;
+}
+
+.key:hover {
+  background: linear-gradient(145deg,#d17eb2,#935c8a);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff85c9;
+}
+
+.key:active { transform: scale(.93); }
+
+.message {
+  min-height: 30px;
+  color: #ffbdd9;
+  margin-top: 12px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #d6a8c1;
+}
+
+.hidden { display:none !important; }
+
+/* ERROR */
+.shake { animation: shake .4s; }
+
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  20%,60% { transform:translateX(-8px); }
+  40%,80% { transform:translateX(8px); }
+}
+
+/* CARTA */
+.letter {
+  background: #fff1f5;
+  color: #71364f;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 20px;
+  line-height: 1.9;
+  text-align: left;
+  animation: appear 1.2s ease;
+  box-shadow: 0 0 30px #ff8acb55;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #c04d80;
+}
+
+.letter p { white-space: pre-line; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(30px) scale(.95); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* CORAZONES */
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes float {
+  to { transform:translateY(-110vh) rotate(40deg); opacity:0; }
+}
+
+/* DESTELLOS */
+.sparkle {
+  position: fixed;
+  z-index: 11;
+  pointer-events: none;
+  animation: sparkle 2.5s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% { opacity:0; transform:scale(0); }
+  20% { opacity:1; transform:scale(1.4); }
+  100% { opacity:0; transform:translateY(-160px) scale(.3) rotate(180deg); }
+}
+
+/* SOBRES */
+.envelope-section {
+  margin-top: 25px;
+  animation: appear 1.5s ease;
+}
+
+.envelope-section h2 {
+  color: #ffc1da;
+}
+
+.envelope-intro {
+  color: #e5b3ca;
+  line-height: 1.7;
+}
+
+.envelopes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.envelope {
+  position: relative;
+  border: 1px solid #f2b9db;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#7b476f,#432b51);
+  padding: 20px 15px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #0003;
+  transition: transform .3s, box-shadow .3s;
+  overflow: hidden;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #ff80c966;
+}
+
+.envelope-icon {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 8px;
+  animation: envelopePulse 2s ease-in-out infinite;
+}
+
+@keyframes envelopePulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.08); }
+}
+
+.envelope strong {
+  display: block;
+  color: #ffd3e9;
+  margin-bottom: 5px;
+}
+
+.envelope small {
+  color: #f0c3dc;
+}
+
+/* MENSAJE DE SOBRE */
+.envelope-message {
+  background: #fff0f7;
+  color: #753c60;
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 18px;
+  box-shadow: 0 0 25px #ff83d055;
+  animation: appear .6s ease;
+}
+
+.envelope-message h3 {
+  color: #c04d80;
+}
+
+.envelope-message p {
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.close-envelope {
+  border: none;
+  background: linear-gradient(145deg,#d36eae,#a54b8b);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* PIE */
+.footer {
+  color: #bc8ba5;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+/* CELULARES */
+@media (max-width:400px) {
+  body { padding:12px; }
+  h1 { font-size:24px; }
+  .safe { padding:16px 12px; }
+  .vault-body { height:230px; }
+  .door-circle { width:155px; height:155px; }
+  .handle { width:75px; height:75px; }
+  .key { padding:13px; }
+}
+
+/* MENOS MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <h1>🔐 Una sorpresa para ti Ailin</h1>
+
+  <p class="subtitle" id="intro">
+    Bueno, esto es a lo que me dedico y quería mostrarte un poco de lo que puedo hacer con este detalle para ti.
+    <br><br>
+    Pero primero tendrás que descubrir la clave. Una pista: fue nuestra primera cita.
+  </p>
+
+  <div class="safe" id="safe">
+
+    <h2 id="safeTitle">Caja fuerte para Ailin 💗</h2>
+
+    <div class="vault-art">
+      <div class="vault-body">
+
+        <div class="vault-inside"></div>
+
+        <div class="vault-door" id="vaultDoor">
+
+          <div class="hinge hinge-top"></div>
+          <div class="hinge hinge-bottom"></div>
+
+          <div class="door-circle">
+            <div class="bolt b1"></div>
+            <div class="bolt b2"></div>
+            <div class="bolt b3"></div>
+            <div class="bolt b4"></div>
+            <div class="bolt b5"></div>
+            <div class="bolt b6"></div>
+            <div class="bolt b7"></div>
+            <div class="bolt b8"></div>
+
+            <div class="door-heart">❤️</div>
+            <div class="handle" id="handle"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="display" id="display">____</div>
+
+    <div class="keypad" id="keypad">
+      <button class="key" onclick="press(1)">1</button>
+      <button class="key" onclick="press(2)">2</button>
+      <button class="key" onclick="press(3)">3</button>
+      <button class="key" onclick="press(4)">4</button>
+      <button class="key" onclick="press(5)">5</button>
+      <button class="key" onclick="press(6)">6</button>
+      <button class="key" onclick="press(7)">7</button>
+      <button class="key" onclick="press(8)">8</button>
+      <button class="key" onclick="press(9)">9</button>
+      <button class="key" onclick="clearCode()">⌫</button>
+      <button class="key" onclick="press(0)">0</button>
+      <button class="key" onclick="checkCode()">✓</button>
+    </div>
+
+    <p class="hint" id="hint">Introduce los cuatro dígitos de la clave.</p>
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- CARTA -->
+  <div id="surprise" class="hidden">
+
+    <div class="letter">
+      <h2>💌 Algo bonito para ti</h2>
+
+      <p>
+Hola hermosa;
+
+Si llegaste hasta aquí, significa que lograste
+abrir esta caja fuerte que programé con mucho cariño para ti.
+
+Quería mostrarte un poco de a lo que me dedico y
+lo que hago con este detalle. No fue fácil hacerlo, pero tú
+lo vales. Sé que tal vez no puedo ir a verte y mostrártelo personalmente,
+pero quiero que sepas que te quiero mucho y quería hacerlo así de especial.
+Soy malo para las palabras jaja, espero me disculpes.
+
+Solo quería recordarte lo mucho que te quiero. Sabes, en verdad,
+desde que te conozco, has hecho mi vida muy bonita.
+Cuando miro tus ojitos, cuando estoy contigo,
+es como si mi mundo estuviera completo.
+
+Sé que no tengo ni el 1% de estar contigo, pero elijo creer en lo imposible,
+porque de verdad anhelo estar contigo, poder darte el amor más bonito,
+darte el cariño, amor, atención y cuidado que te mereces,
+porque al mirar tus ojitos digo: "Ella se merece el mundo entero".
+
+Ojalá pudiera estar contigo y poder vivir lo bonito de la vida.
+Pero aunque no te pueda ver, te hice este detalle para que recuerdes
+que siempre estás en mi mente.
+
+Eres una mujer increíble, maravillosa y hermosa,
+y aquí está un muchacho soñando con estar a tu lado.
+
+Te quiero muchísimo. ❤️
+
+Con cariño,
+El programador que anhela estar a tu lado.
+      </p>
+
+      <h2>❤️ Tal vez no sea la gran cosa, pero va con todo mi corazón ❤️</h2>
+    </div>
+
+    <!-- NIVEL DE LOS TRES SOBRES -->
+    <div class="envelope-section">
+
+      <h2>💌 Tres pequeños detalles para ti</h2>
+
+      <p class="envelope-intro">
+        Y como todavía hay más, preparé tres pequeños sobres.
+        Toca cada uno para descubrir lo que guarda. ❤️
+      </p>
+
+      <div class="envelopes">
+
+        <button class="envelope" onclick="openEnvelope(0)">
+          <span class="envelope-icon">💌</span>
+          <strong>Sobre número 1</strong>
+          
+        </button>
+
+        <button class="envelope" onclick="openEnvelope(1)">
+          <span class="envelope-icon">💌</span>
+          <strong>Sobre número 2</strong>
+          
+        </button>
+
+        <button class="envelope" onclick="openEnvelope(2)">
+          <span class="envelope-icon">💌</span>
+          <strong>Sobre número 3</strong>
+          
+        </button>
+
+      </div>
+
+      <div id="envelopeMessage" class="envelope-message hidden">
+        <h3 id="envelopeTitle"></h3>
+        <p id="envelopeText"></p>
+        <button class="close-envelope" onclick="closeEnvelope()">
+          Cerrar sobre 💗
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Creado por Edson con amor y cariño y exclusivamente para ti Ailin ❤️
+  </div>
+
+</div>
+
+<script>
+
+/* ESTRELLAS */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  starsContainer.appendChild(star);
+}
+
+/* CONTRASEÑA */
+
+const PASSWORD = "1310";
+
+let code = "";
+let isUnlocking = false;
+
+const display = document.getElementById("display");
+const message = document.getElementById("message");
+const safe = document.getElementById("safe");
+
+function updateDisplay() {
+  display.textContent = code.padEnd(4, "_");
+}
+
+function press(number) {
+  if (isUnlocking || safe.classList.contains("opened")) return;
+  if (code.length >= 4) return;
+
+  code += number;
+  updateDisplay();
+  message.textContent = "";
+
+  if (code.length === 4) {
+    setTimeout(checkCode, 350);
+  }
+}
+
+function clearCode() {
+  if (isUnlocking || safe.classList.contains("opened")) return;
+
+  code = "";
+  updateDisplay();
+  message.textContent = "";
+}
+
+function checkCode() {
+  if (isUnlocking || safe.classList.contains("opened")) return;
+
+  if (code === PASSWORD) {
+    unlock();
+  } else {
+    message.textContent = "Esa no es la clave... inténtalo otra vez ❤️";
+    errorSound();
+
+    safe.classList.add("shake");
+
+    setTimeout(() => {
+      safe.classList.remove("shake");
+      code = "";
+      updateDisplay();
+    }, 450);
+  }
+}
+
+/* SONIDOS */
+
+let audioContext;
+
+function playTone(frequency, duration, type = "sine", volume = 0.06) {
+  try {
+    audioContext = audioContext ||
+      new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+
+  } catch (error) {
+    console.log("Audio no disponible en este navegador");
+  }
+}
+
+function lockSound() {
+  playTone(180, .25, "triangle", .08);
+  setTimeout(() => playTone(260, .3, "triangle", .07), 180);
+  setTimeout(() => playTone(380, .4, "sine", .06), 350);
+}
+
+function openSound() {
+  playTone(130, .7, "sawtooth", .035);
+  setTimeout(() => playTone(220, .8, "triangle", .06), 250);
+  setTimeout(() => playTone(440, 1.2, "sine", .05), 550);
+}
+
+function errorSound() {
+  playTone(160, .25, "square", .035);
+  setTimeout(() => playTone(110, .35, "square", .035), 150);
+}
+
+/* DESBLOQUEO CINEMATOGRÁFICO */
+
+function unlock() {
+  if (isUnlocking || safe.classList.contains("opened")) return;
+
+  isUnlocking = true;
+  safe.classList.add("unlocking");
+
+  message.textContent = "Código correcto... desbloqueando mecanismos 💗";
+  lockSound();
+
+  const handle = document.getElementById("handle");
+
+  handle.style.transform = "translate(-50%, -50%) rotate(720deg)";
+
+  /* Mecanismos */
+  setTimeout(() => {
+    safe.classList.add("unlocked");
+    message.textContent = "Los seguros se han desbloqueado... ✨";
+    openSound();
+  }, 900);
+
+  /* Apertura */
+  setTimeout(() => {
+    safe.classList.add("opened");
+
+    document.getElementById("safeTitle").textContent =
+      "¡Lo lograste, hermosa! 💗";
+
+    document.getElementById("intro").textContent =
+      "Ahora verás lo que programé para ti ❤️";
+
+    document.getElementById("keypad").classList.add("hidden");
+    document.getElementById("hint").classList.add("hidden");
+    display.classList.add("hidden");
+
+    message.textContent = "La caja fuerte se ha abierto 💖";
+
+    sparkles();
+  }, 1600);
+
+  /* Revelar sorpresa */
+  setTimeout(() => {
+    document.getElementById("surprise").classList.remove("hidden");
+    hearts();
+
+    document.getElementById("surprise").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 3200);
+}
+
+/* DESTELLOS */
+
+function sparkles() {
+  const symbols = ["✨", "💫", "🌟", "💖", "💕"];
+
+  for (let i = 0; i < 35; i++) {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = (40 + Math.random() * 60) + "vh";
+    sparkle.style.fontSize = (16 + Math.random() * 25) + "px";
+    sparkle.style.animationDelay = Math.random() * .8 + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+  }
+}
+
+/* CORAZONES */
+
+function hearts() {
+  for (let i = 0; i < 35; i++) {
+    const h = document.createElement("div");
+
+    h.className = "heart";
+    h.textContent = ["❤️", "💕", "💗", "💖", "💘"][
+      Math.floor(Math.random() * 5)
+    ];
+
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (18 + Math.random() * 28) + "px";
+    h.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+
+/* TRES SOBRES */
+
+/* Puedes cambiar estos mensajes por los tuyos cuando quieras */
+
+const envelopeContents = [
+  {
+    title: "💗 Sobre número 1",
+    text: "Eres una mujer maravillosa y no tengo duda que seras una gran maestra ahora que te desempeñes en lo que te apasiona. ❤️"
+  },
+  {
+    title: "💕 Sobre número 2",
+    text: "Te mereces el mundo entero y mientras tu me lo permitas aqui estara un muchacho dando lo mejor de el por verte feliz. 🥹"
+  },
+  {
+    title: "💖 Sobre número 3",
+    text: "Tengo fe en Dios que me permita la bendicion de poder estar a tu lado y demostrarte todo lo que siento y estoy dispuesto a dar por ti y hacerte feliz. ❤️"
+  }
+];
+
+function openEnvelope(index) {
+  const content = envelopeContents[index];
+
+  document.getElementById("envelopeTitle").textContent = content.title;
+  document.getElementById("envelopeText").textContent = content.text;
+
+  const box = document.getElementById("envelopeMessage");
+  box.classList.remove("hidden");
+
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  playTone(520, .25, "sine", .045);
+  setTimeout(() => playTone(660, .35, "sine", .045), 130);
+
+  sparkles();
+}
+
+function closeEnvelope() {
+  document.getElementById("envelopeMessage").classList.add("hidden");
+}
+
+/* INICIO */
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
